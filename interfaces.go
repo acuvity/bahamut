@@ -136,6 +136,20 @@ type Context interface {
 	// not automatically push the content of OutputData.
 	SetDisableOutputDataPush(bool)
 
+	// RecordTransientValidation makes the Context an elemental.TransientValidationRecorder.
+	// Pass it to the ValidateTransient method of the input data.
+	RecordTransientValidation()
+
+	// TransientValidationRecorded returns true if RecordTransientValidation was called.
+	TransientValidationRecorded() bool
+
+	// SetTransientValidationDelegated declares that another service validates the
+	// transient attributes, e.g. when proxying to the service owning the object.
+	SetTransientValidationDelegated(bool)
+
+	// TransientValidationDelegated returns true if the transient validation is delegated.
+	TransientValidationDelegated() bool
+
 	// SetResponseWriter sets the ResponseWriter function to use to write the response back to the client.
 	//
 	// No additional operation or check will be performed by Bahamut. You are responsible

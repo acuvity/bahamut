@@ -339,7 +339,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -381,7 +381,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 
 			Convey("Then I should not panic no events should be pushed", func() {
 				So(func() {
-					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil)
+					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -405,7 +405,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 
 			Convey("Then I should not panic no events should be pushed", func() {
 				So(func() {
-					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil)
+					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -432,7 +432,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 
 			Convey("Then I should not panic and an event should be pushed", func() {
 				So(func() {
-					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil)
+					err = dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -455,7 +455,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should have a 423 error and context should be nil", func() {
 			So(err, ShouldNotBeNil)
@@ -479,7 +479,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut-test): Error: Bad request."
 		expectedNbCalls := 1
@@ -501,7 +501,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 422 (elemental): Validation Error: Attribute 'name' is required"
 		expectedNbCalls := 1
@@ -523,7 +523,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut): Bad Request: unable to decode application/json: json decode error"
 		expectedNbCalls := 1
@@ -546,7 +546,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 422 (elemental): Validation Error: Data 'not-good' of attribute 'status' is not in list '[DONE PROGRESS TODO]'"
 		expectedNbCalls := 1
@@ -572,7 +572,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -605,6 +605,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 			nil,
 			false,
 			nil,
+			TransientValidationEnforcementOff,
 		)
 
 		Convey("Then I should get a bahamut error and no context", func() {
@@ -635,7 +636,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -675,7 +676,7 @@ func TestDispatchers_dispatchCreateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil)
+		err := dispatchCreateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -703,7 +704,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -745,7 +746,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 			Convey("Then I should not panic no events should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -768,7 +769,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 			Convey("Then I should not panic no events should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -794,7 +795,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 			Convey("Then I should not panic and an event should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -817,7 +818,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should have a 423 error and context should be nil", func() {
 			So(err, ShouldNotBeNil)
@@ -841,7 +842,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut-test): Error: Bad request."
 		expectedNbCalls := 1
@@ -863,7 +864,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 422 (elemental): Validation Error: Attribute 'name' is required"
 		expectedNbCalls := 1
@@ -886,7 +887,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut): Bad Request: unable to decode application/json: json decode error [pos 1]: only encoded map or array can decode into struct"
 		expectedNbCalls := 1
@@ -909,7 +910,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 422 (elemental): Validation Error: Data 'not-good' of attribute 'status' is not in list '[DONE PROGRESS TODO]'"
 		expectedNbCalls := 1
@@ -935,7 +936,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -966,7 +967,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -1006,7 +1007,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil, nil, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -1041,6 +1042,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 			nil,
 			nil,
 			nil,
+			TransientValidationEnforcementOff,
 		)
 
 		Convey("Then I should get a bahamut error and no context", func() {
@@ -1073,7 +1075,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1120,7 +1122,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, disableRetrieveIdentities)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, disableRetrieveIdentities, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1165,7 +1167,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedError := `error 400 (bahamut): Bad Request: Update and target do not have the same identity`
 		expectedNbCalls := 1
@@ -1201,7 +1203,7 @@ func TestDispatchers_dispatchUpdateOperation(t *testing.T) {
 		}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchUpdateOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1494,7 +1496,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1535,7 +1537,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 			Convey("Then I should not panic no events should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(auditer.GetCallCount(), ShouldEqual, 1)
@@ -1557,7 +1559,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 			Convey("Then I should not panic no events should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(ctx.InputData, ShouldNotBeNil)
@@ -1583,7 +1585,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 			Convey("Then I should not panic and an event should be pushed", func() {
 				var err error
 				So(func() {
-					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil)
+					err = dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 				}, ShouldNotPanic)
 				So(err, ShouldBeNil)
 				So(auditer.GetCallCount(), ShouldEqual, 1)
@@ -1605,7 +1607,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut): Bad Request: unable to decode application/json: json decode error [pos 1]: only encoded map or array can decode into struct"
 		expectedNbCalls := 1
@@ -1630,7 +1632,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 400 (bahamut-test): Error: Bad request."
 		expectedNbCalls := 1
@@ -1657,7 +1659,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -1689,7 +1691,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, nil, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -1730,7 +1732,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		expectedNbCalls := 1
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, authenticators, authorizers, nil, auditer, false, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should get a bahamut error and no context", func() {
 			So(err.Error(), ShouldEqual, expectedError)
@@ -1750,7 +1752,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		auditer := &mockAuditer{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil, nil, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, nil, auditer, true, nil, nil, nil, TransientValidationEnforcementOff)
 
 		Convey("Then I should have a 423 error and context should be nil", func() {
 			So(err, ShouldNotBeNil)
@@ -1787,6 +1789,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 			nil,
 			nil,
 			nil,
+			TransientValidationEnforcementOff,
 		)
 
 		Convey("Then I should get a bahamut error and no context", func() {
@@ -1820,7 +1823,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1858,7 +1861,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		disableRetrieveIdentities := map[elemental.Identity]any{testmodel.ListIdentity: nil}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, disableRetrieveIdentities)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, nil, disableRetrieveIdentities, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1901,7 +1904,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedError := "error 422 (elemental): Validation Error: Data 'not-good' of attribute 'status' is not in list '[DONE PROGRESS TODO]'"
 		expectedNbCalls := 1
@@ -1941,7 +1944,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -1980,7 +1983,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -2019,7 +2022,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -2056,7 +2059,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 
@@ -2089,7 +2092,7 @@ func TestDispatchers_dispatchPatchOperation(t *testing.T) {
 		pusher := &mockPusher{}
 
 		ctx := newContext(context.Background(), request)
-		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil)
+		err := dispatchPatchOperation(ctx, processorFinder, testmodel.Manager(), nil, nil, nil, pusher.Push, auditer, false, nil, retriever, nil, TransientValidationEnforcementOff)
 
 		expectedNbCalls := 1
 

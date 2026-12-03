@@ -99,6 +99,7 @@ type config struct {
 		disableObjectRetrieverForIdentities map[elemental.Identity]any
 		readOnlyExcludedIdentities          []elemental.Identity
 		readOnly                            bool
+		transientValidationEnforcement      TransientValidationEnforcement
 	}
 	tls struct {
 		clientCAPool                    *x509.CertPool

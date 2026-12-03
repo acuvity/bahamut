@@ -431,6 +431,15 @@ func OptReadOnly(excluded []elemental.Identity) Option {
 	}
 }
 
+// OptTransientValidationEnforcement reports creates, updates and patches of an
+// elemental.TransientValidator whose transient validation was neither recorded
+// nor delegated by the processor. Defaults to TransientValidationEnforcementOff.
+func OptTransientValidationEnforcement(mode TransientValidationEnforcement) Option {
+	return func(c *config) {
+		c.model.transientValidationEnforcement = mode
+	}
+}
+
 // OptUnmarshallers sets the custom unmarshallers.
 //
 // Unmarshallers contains a list of custom umarshaller per identity.

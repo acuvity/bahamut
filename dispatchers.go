@@ -131,6 +131,7 @@ func dispatchCreateOperation(
 	auditer Auditer,
 	readOnlyMode bool,
 	readOnlyExclusion []elemental.Identity,
+	transientValidationEnforcement TransientValidationEnforcement,
 ) (err error) {
 
 	if err = CheckAuthentication(authenticators, ctx); err != nil {
@@ -188,6 +189,11 @@ func dispatchCreateOperation(
 		return err
 	}
 
+	if err = checkTransientValidation(ctx, transientValidationEnforcement); err != nil {
+		audit(auditer, ctx, err)
+		return err
+	}
+
 	if len(ctx.events) > 0 {
 		pusher(ctx.events...)
 	}
@@ -215,6 +221,7 @@ func dispatchUpdateOperation(
 	readOnlyExclusion []elemental.Identity,
 	identifiableRetriever IdentifiableRetriever,
 	disableRetrieverForIdentities map[elemental.Identity]any,
+	transientValidationEnforcement TransientValidationEnforcement,
 ) (err error) {
 
 	if err = CheckAuthentication(authenticators, ctx); err != nil {
@@ -284,6 +291,11 @@ func dispatchUpdateOperation(
 	ctx.inputData = obj
 
 	if err = proc.(UpdateProcessor).ProcessUpdate(ctx); err != nil {
+		audit(auditer, ctx, err)
+		return err
+	}
+
+	if err = checkTransientValidation(ctx, transientValidationEnforcement); err != nil {
 		audit(auditer, ctx, err)
 		return err
 	}
@@ -369,6 +381,7 @@ func dispatchPatchOperation(
 	readOnlyExclusion []elemental.Identity,
 	identifiableRetriever IdentifiableRetriever,
 	disableRetrieverForIdentities map[elemental.Identity]any,
+	transientValidationEnforcement TransientValidationEnforcement,
 ) (err error) {
 
 	if err = CheckAuthentication(authenticators, ctx); err != nil {
@@ -468,6 +481,11 @@ func dispatchPatchOperation(
 			audit(auditer, ctx, err)
 			return err
 		}
+	}
+
+	if err = checkTransientValidation(ctx, transientValidationEnforcement); err != nil {
+		audit(auditer, ctx, err)
+		return err
 	}
 
 	if len(ctx.events) > 0 {

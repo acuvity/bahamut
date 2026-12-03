@@ -16,6 +16,7 @@ import (
 	"maps"
 	"net/http"
 	"sync"
+	"sync/atomic"
 
 	"github.com/gofrs/uuid"
 	"go.acuvity.ai/elemental"
@@ -42,6 +43,10 @@ type bcontext struct {
 	count                 int
 	statusCode            int
 	disableOutputDataPush bool
+
+	// Atomic, as processors may validate from goroutines.
+	transientValidationRecorded  atomic.Bool
+	transientValidationDelegated atomic.Bool
 }
 
 // NewContext creates a new *Context.
@@ -108,6 +113,42 @@ func (c *bcontext) OutputData() any {
 
 func (c *bcontext) SetDisableOutputDataPush(disabled bool) {
 	c.disableOutputDataPush = disabled
+}
+
+func (c *bcontext) RecordTransientValidation() {
+
+	if c == nil {
+		return
+	}
+
+	c.transientValidationRecorded.Store(true)
+}
+
+func (c *bcontext) TransientValidationRecorded() bool {
+
+	if c == nil {
+		return false
+	}
+
+	return c.transientValidationRecorded.Load()
+}
+
+func (c *bcontext) SetTransientValidationDelegated(delegated bool) {
+
+	if c == nil {
+		return
+	}
+
+	c.transientValidationDelegated.Store(delegated)
+}
+
+func (c *bcontext) TransientValidationDelegated() bool {
+
+	if c == nil {
+		return false
+	}
+
+	return c.transientValidationDelegated.Load()
 }
 
 func (c *bcontext) SetOutputData(data any) {
@@ -223,6 +264,8 @@ func (c *bcontext) Duplicate() Context {
 	c2.outputCookies = append(c2.outputCookies, c.outputCookies...)
 	c2.responseWriter = c.responseWriter
 	c2.disableOutputDataPush = c.disableOutputDataPush
+	c2.transientValidationRecorded.Store(c.transientValidationRecorded.Load())
+	c2.transientValidationDelegated.Store(c.transientValidationDelegated.Load())
 	c2.originalData = c.originalData
 
 	maps.Copy(c2.claimsMap, c.claimsMap)

@@ -40,6 +40,9 @@ type MockContext struct {
 	MockCount                 int
 	MockStatusCode            int
 	MockDisableOutputDataPush bool
+
+	MockTransientValidationRecorded  bool
+	MockTransientValidationDelegated bool
 }
 
 // NewMockContext returns a new MockContext.
@@ -104,6 +107,46 @@ func (c *MockContext) OutputData() any {
 // SetDisableOutputDataPush disables automatic pushing of output data.
 func (c *MockContext) SetDisableOutputDataPush(disabled bool) {
 	c.MockDisableOutputDataPush = disabled
+}
+
+// RecordTransientValidation records the transient validation.
+func (c *MockContext) RecordTransientValidation() {
+
+	if c == nil {
+		return
+	}
+
+	c.MockTransientValidationRecorded = true
+}
+
+// TransientValidationRecorded returns true if it has been recorded.
+func (c *MockContext) TransientValidationRecorded() bool {
+
+	if c == nil {
+		return false
+	}
+
+	return c.MockTransientValidationRecorded
+}
+
+// SetTransientValidationDelegated sets whether the transient validation is delegated.
+func (c *MockContext) SetTransientValidationDelegated(delegated bool) {
+
+	if c == nil {
+		return
+	}
+
+	c.MockTransientValidationDelegated = delegated
+}
+
+// TransientValidationDelegated returns true if it has been delegated.
+func (c *MockContext) TransientValidationDelegated() bool {
+
+	if c == nil {
+		return false
+	}
+
+	return c.MockTransientValidationDelegated
 }
 
 // SetOutputData sets the context's output data.
@@ -226,6 +269,8 @@ func (c *MockContext) Duplicate() Context {
 	c2.MockOutputCookies = append(c2.MockOutputCookies, c.MockOutputCookies...)
 	c2.MockResponseWriter = c.MockResponseWriter
 	c2.MockDisableOutputDataPush = c.MockDisableOutputDataPush
+	c2.MockTransientValidationRecorded = c.MockTransientValidationRecorded
+	c2.MockTransientValidationDelegated = c.MockTransientValidationDelegated
 	c2.MockOriginalData = c.MockOriginalData
 
 	for k, v := range c.MockClaimsMap {

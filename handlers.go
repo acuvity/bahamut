@@ -300,6 +300,7 @@ func handleCreate(ctx *bcontext, cfg config, processorFinder processorFinderFunc
 				cfg.security.auditer,
 				cfg.model.readOnly,
 				cfg.model.readOnlyExcludedIdentities,
+				cfg.model.transientValidationEnforcement,
 			)
 		},
 		cfg.general.panicRecoveryDisabled,
@@ -348,6 +349,7 @@ func handleUpdate(ctx *bcontext, cfg config, processorFinder processorFinderFunc
 				cfg.model.readOnlyExcludedIdentities,
 				cfg.model.retriever,
 				cfg.model.disableObjectRetrieverForIdentities,
+				cfg.model.transientValidationEnforcement,
 			)
 		},
 		cfg.general.panicRecoveryDisabled,
@@ -482,6 +484,7 @@ func handlePatch(ctx *bcontext, cfg config, processorFinder processorFinderFunc,
 				cfg.model.readOnlyExcludedIdentities,
 				cfg.model.retriever,
 				cfg.model.disableObjectRetrieverForIdentities,
+				cfg.model.transientValidationEnforcement,
 			)
 		},
 		cfg.general.panicRecoveryDisabled,
